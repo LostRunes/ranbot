@@ -195,11 +195,11 @@ app.whenReady().then(() => {
   ];
   const taken = keys.filter(([key, fn]) => !globalShortcut.register(key, fn)).map(([key]) => key);
 
-  // Starts with the microphone off.
+  // Starts with the microphone off, unless it was opened with Ctrl+Alt+Shift (opener/Opener.cs).
   win.webContents.once('did-finish-load', () => {
     applyPlace(place);
     show('transcript', { on: saved.transcript });
-    show('listening', { on: false, ready: earsReady });
+    setListening(process.argv.includes('--listen'));
     if (taken.length) { log(`hotkeys taken: ${taken}`); show('state', { state: 'error', text: `Another app already uses ${taken.join(', ')}. Change it in config.json.` }); }
     setVisible(true);
   });

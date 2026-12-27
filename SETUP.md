@@ -28,6 +28,7 @@ You are setting this up for the person you are talking to. Work in the cloned fo
    ```
    - `MISSING` means Node or the .NET SDK isn't installed. Show the user the `winget` commands it printed, ask, install, and run the script again in a new terminal so it sees them.
    - It is safe to run again. It skips the speech model if that is already there.
+   - Ask the user if they want Ctrl+Alt+Shift to open Ranbot when it is closed. That adds a small background program that starts with Windows. If yes, add `-Opener` to the command.
    - It ends with `SETUP DONE` and puts Ranbot on the desktop.
 3. **Check the Claude login:** `npm run check`
    - `CLAUDE OK` means Ranbot can use the user's login.

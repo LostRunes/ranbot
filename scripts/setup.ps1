@@ -1,6 +1,7 @@
 # Installs everything Ranbot needs inside this folder. Safe to run again: finished parts are skipped.
-#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup.ps1 [-NoShortcut]
-param([switch]$NoShortcut)
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup.ps1 [-NoShortcut] [-Opener]
+# -Opener also installs the background watcher that opens Ranbot with Ctrl+Alt+Shift; it starts with Windows.
+param([switch]$NoShortcut, [switch]$Opener)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot
@@ -63,6 +64,21 @@ if (-not $NoShortcut) {
     $s.Save()
   }
   Write-Host 'Ranbot is on the desktop'
+}
+if ($Opener) {
+  Step 'Ctrl+Alt+Shift opener'
+  $exe = Join-Path $root 'opener\bin\RanbotOpener.exe'
+  Get-Process RanbotOpener -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | Stop-Process -Force
+  Start-Sleep -Milliseconds 500
+  npm.cmd run build:opener
+  Check 'Building the opener'
+  $link = Join-Path ([Environment]::GetFolderPath('Startup')) 'Ranbot opener.lnk'
+  $s = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+  $s.TargetPath = $exe
+  $s.WorkingDirectory = $root
+  $s.Save()
+  explorer.exe $link # started by Explorer, so it doesn't inherit this terminal's settings
+  Write-Host 'Ctrl+Alt+Shift now opens Ranbot'
 }
 Write-Host "`nSETUP DONE. Next: npm run check"
 exit 0

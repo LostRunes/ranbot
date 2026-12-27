@@ -7,6 +7,7 @@
   "main": "src/main.mjs",
   "scripts": {
     "build": "dotnet build native/Hands.csproj -c Release -o native/bin -v q --nologo",
+    "build:opener": "dotnet build opener/Opener.csproj -c Release -o opener/bin -v q --nologo",
     "start": "electron .",
     "do": "node src/cli.mjs",
     "check": "node scripts/claude-check.mjs",

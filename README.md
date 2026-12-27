@@ -12,6 +12,7 @@ Double-click **Ranbot** on the desktop. A small bar appears at the top of the sc
 
 | On the bar | Or press | What it does |
 |---|---|---|
+| | Ctrl+Alt+Shift | Opens Ranbot with the mic on when it is closed (optional, see below) |
 | Text box | Ctrl+Alt+T | Type a command, Enter to send, Esc to leave. Claude waits while you type |
 | Mic | Ctrl+Alt+Space | Turns listening on or off. It starts off |
 | Stop / start | Ctrl+Alt+X stops | Stops the task; press again to continue it |
@@ -24,6 +25,8 @@ Double-click **Ranbot** on the desktop. A small bar appears at the top of the sc
 - A black cursor shows where Claude clicks, drags or scrolls. Your own pointer jumps there for a moment and comes back.
 - Replies and yes/no questions open in a box next to the bar.
 - The green icon by the clock can hide the bar, move it back to the top, or quit.
+
+Opening it with Ctrl+Alt+Shift needs a small background program that starts with Windows. Add it with `scripts\setup.ps1 -Opener`. To remove it, end `RanbotOpener` in Task Manager and delete "Ranbot opener" from the folder that Win+R, `shell:startup` opens.
 
 Without the bar: `npm run do -- "open calculator"`
 
