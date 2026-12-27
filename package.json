@@ -1,0 +1,20 @@
+{
+  "name": "ranbot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice control for this PC: local speech recognition, Claude (own login) as the driver",
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "build": "dotnet build native/Hands.csproj -c Release -o native/bin -v q --nologo",
+    "start": "electron .",
+    "do": "node src/cli.mjs",
+    "check": "node scripts/claude-check.mjs",
+    "test": "node --test scripts/safety.test.mjs scripts/agent.test.mjs scripts/place.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "electron": "^41.7.1",
+    "sherpa-onnx-node": "^2.0.4"
+  }
+}

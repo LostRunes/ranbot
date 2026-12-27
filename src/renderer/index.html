@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Ranbot</title>
+<link rel="stylesheet" href="style.css">
+<main id="stack">
+  <form id="bar" data-state="idle">
+    <span id="dot"></span>
+    <input id="text" type="text" autocomplete="off" spellcheck="false" aria-label="Command for Ranbot">
+    <button type="button" id="cc" aria-label="Show what I say" title="Show what I say" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h9M3 15h12"/></svg>
+    </button>
+    <button type="button" id="mic" aria-label="Microphone" title="Microphone (Ctrl+Alt+Space)" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/><path class="slash" d="M3.5 3.5l13 13"/></svg>
+    </button>
+    <button type="button" id="go" aria-label="Stop" title="Stop" disabled>
+      <svg viewBox="0 0 20 20"><rect class="stop" x="5.5" y="5.5" width="9" height="9" rx="1.5"/><path class="start" d="M7 4.5l8.5 5.5L7 15.5z"/></svg>
+    </button>
+  </form>
+  <p id="said" class="box" hidden></p>
+  <section id="reply" class="box" role="status" aria-live="polite" hidden>
+    <p id="message"></p>
+    <button type="button" id="close" aria-label="Close">×</button>
+    <div id="ask" hidden><button type="button" id="yes">Yes</button><button type="button" id="no">No</button></div>
+  </section>
+</main>
+<script src="ui.js"></script>
+</html>
